@@ -29,14 +29,6 @@
           spellcheck="false"
         ></textarea>
       </section>
-      
-      <!-- Live Preview -->
-      <section class="panel preview">
-        <div class="panel-header">Live Preview</div>
-        <div class="preview-content">
-          <pre>{{ knowledge }}</pre>
-        </div>
-      </section>
     </main>
   </div>
 </template>
@@ -97,17 +89,50 @@ header {
   margin-bottom: 1.5rem;
 }
 
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem 0;
+  }
+  
+  .actions {
+    width: 100%;
+  }
+  
+  .save-btn {
+    width: 100%;
+  }
+  
+  .subtitle {
+    font-size: 0.9rem;
+  }
+}
+
 .workspace {
   flex: 1;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
+  flex-direction: column;
   gap: 1.5rem;
   min-height: 0;
   padding-bottom: 1.5rem;
 }
 
+@media (max-width: 768px) {
+  .workspace {
+    height: auto;
+    overflow: visible;
+  }
+  
+  .panel {
+    min-height: 500px;
+  }
+}
+
 /* Panels */
 .panel {
+  flex: 1;
   display: flex;
   flex-direction: column;
   background: var(--card-bg);
@@ -140,21 +165,14 @@ textarea {
   line-height: 1.6;
 }
 
+@media (max-width: 768px) {
+  textarea {
+    font-size: 16px; /* Prevent iOS zoom */
+  }
+}
+
 textarea:focus {
   outline: none;
-}
-
-/* Preview */
-.preview {
-  background: #0a0f1d;
-}
-
-.preview-content {
-  padding: 1.25rem;
-  overflow-y: auto;
-  white-space: pre-wrap;
-  color: var(--text-muted);
-  font-size: 0.95rem;
 }
 
 /* Buttons */
